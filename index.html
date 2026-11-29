@@ -11,13 +11,15 @@
 body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.6 -apple-system,system-ui,sans-serif;background:light-dark(#f2f1ee,#121211);color:light-dark(#1d1c1a,#eceae6)}
 main{width:min(92vw,420px);text-align:center;padding:24px}
 a.go{display:block;margin:18px 0 10px;padding:16px;border-radius:14px;background:#d0643c;color:#fff;font-weight:600;text-decoration:none}
+a.go.alt{background:transparent;color:inherit;border:1px solid rgba(127,127,127,.4);font-weight:500}
 p{margin:6px 0}.sub{font-size:13px;opacity:.7;word-break:break-all}
 </style>
 </head>
 <body>
 <main>
   <p id="msg">ショートカットを呼んでいます…</p>
-  <a class="go" id="go" hidden>ショートカットで開く</a>
+  <a class="go" id="direct" hidden>Claudeアプリで開く</a>
+  <a class="go alt" id="go" hidden>ショートカットで開く</a>
   <p class="sub" id="url"></p>
 </main>
 <script>
@@ -28,14 +30,22 @@ p{margin:6px 0}.sub{font-size:13px;opacity:.7;word-break:break-all}
   let n = (p.get("n") || "ボードから開く").slice(0, 40);
   if (/[\u0000-\u001f]/.test(n)) n = "ボードから開く";
   const msg = document.getElementById("msg"), go = document.getElementById("go");
+  const direct = p.get("m") === "d" && /^https:\/\/claude\.ai\/(chat\/[0-9a-f-]{36}|new)$/.test(u);
   if (!SAFE.test(u)) {
     msg.textContent = "開けるのは https://claude.ai/ のリンクだけです。";
   } else {
     const sc = "shortcuts://run-shortcut?name=" + encodeURIComponent(n) + "&input=text&text=" + encodeURIComponent(u);
     document.getElementById("url").textContent = u;
     go.href = sc; go.hidden = false;
-    msg.textContent = "自動で開かないときは、下のボタンを押してください。";
-    location.href = sc;
+    if (direct) {
+      const d = document.getElementById("direct");
+      d.href = u; d.hidden = false;
+      msg.textContent = "上のボタンでClaudeアプリが開くか試してください。ブラウザで開いたら、下のボタンでショートカット経由にできます。";
+    } else {
+      go.classList.remove("alt");
+      msg.textContent = "自動で開かないときは、下のボタンを押してください。";
+      location.href = sc;
+    }
   }
 }
 </script>
