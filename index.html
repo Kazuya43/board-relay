@@ -21,7 +21,7 @@ p{margin:6px 0}.sub{font-size:13px;opacity:.7;word-break:break-all}
   <a class="go" id="direct" hidden>Claudeアプリで開く</a>
   <a class="go alt" id="go" hidden>ショートカットで開く</a>
   <p class="sub" id="url"></p>
-  <p class="sub">中継ページ v3</p>
+  <p class="sub" id="ver">中継ページ v4</p>
 </main>
 <script>
 {
@@ -32,6 +32,7 @@ p{margin:6px 0}.sub{font-size:13px;opacity:.7;word-break:break-all}
   if (/[\u0000-\u001f]/.test(n)) n = "ボードから開く";
   const msg = document.getElementById("msg"), go = document.getElementById("go");
   const direct = p.get("m") === "d" && /^https:\/\/claude\.ai\/(chat\/[0-9a-f-]{36}|new)$/.test(u);
+  document.getElementById("ver").textContent = "中継ページ v4 / " + (direct ? "直接モード" : "ショートカットモード（m=" + (p.get("m") || "なし") + "）");
   if (!SAFE.test(u)) {
     msg.textContent = "開けるのは https://claude.ai/ のリンクだけです。";
   } else {
